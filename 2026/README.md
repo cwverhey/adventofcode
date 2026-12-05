@@ -12,7 +12,7 @@ From the 2026 parent directory, use the shared utility launcher:
 ./util/dist/bin/aoc2026-util getInput <day>
 ```
 
-It saves the input to `day<day>/input` and reads the session cookie from `session.txt`.
+It saves the input to `day<day>/input` and reads the session cookie from `./session.txt`. The session cookie file should contain only the session cookie value, not the `session=` part.
 
 ### Submit an answer
 
