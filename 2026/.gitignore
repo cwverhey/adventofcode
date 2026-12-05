@@ -1,0 +1,7 @@
+session.txt
+*/.gradle/
+*/.kotlin/
+*/.vscode/
+**/bin/
+**/build/
+*/dist/
