@@ -9,17 +9,17 @@ Each day is a separate Gradle Java project in a sibling directory. Shared tools 
 From the 2026 parent directory, use the shared utility launcher:
 
 ```sh
-./util/dist/bin/aoc2026-util getInput 1
+./util/dist/bin/aoc2026-util getInput <day>
 ```
 
-It saves the input to `day01/input` and reads the session cookie from `session.txt`.
+It saves the input to `day<day>/input` and reads the session cookie from `session.txt`.
 
 ### Submit an answer
 
 After checking the answer, pipe it to the shared utility from the 2026 parent directory:
 
 ```sh
-./day01/dist/bin/aoc2026-day01 day01/input 1 | ./util/dist/bin/aoc2026-util submit 1 1
+./day01/dist/bin/aoc2026-dayNN dayNN/input <part> | ./util/dist/bin/aoc2026-util submit <day> <part>
 ```
 
 The utility reads the answer from standard input and submits it for the specified day and part using the session cookie in `session.txt`. A submission is sent to Advent of Code, so verify the answer before running the command.
@@ -61,6 +61,11 @@ tasks.register<Sync>("installApp") {
     dependsOn("installDist")
     from(layout.buildDirectory.dir("install/aoc2026-dayNN"))
     into(rootProject.layout.projectDirectory.dir("dist"))
+}
+
+tasks.named<JavaExec>("run") {
+    workingDir = rootProject.projectDir.parentFile
+    args("dayNN/input", "1")
 }
 ```
 From the 2026 parent directory, build the distribution with:

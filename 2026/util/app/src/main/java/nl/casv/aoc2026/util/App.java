@@ -11,11 +11,16 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class App {
     private static final String ADVENT_OF_CODE_URL = "https://adventofcode.com/2026";
     private static final Path DEFAULT_SESSION_FILE = Path.of("session.txt");
     private static final int USAGE_ERROR = 2;
+    private static final Pattern SUBMISSION_RESULT = Pattern.compile(
+            "<main\\b[^>]*>\\s*<article\\b[^>]*>\\s*<p\\b[^>]*>(.*?)</p\\s*>",
+            Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
 
     public static void main(String[] args) throws IOException, InterruptedException {
         int exitCode = run(args);
@@ -100,7 +105,8 @@ public class App {
         }
 
         String result = response.body();
-        System.out.println(result.substring(0, Math.min(result.length(), 100)));
+        Matcher matcher = SUBMISSION_RESULT.matcher(result);
+        System.out.println(matcher.find() ? matcher.group(1) : result);
         return 0;
     }
 
