@@ -16,19 +16,19 @@ It saves the input to `day<day>/input` and reads the session cookie from `./sess
 
 ### Submit an answer
 
-After checking the answer, pipe it to the shared utility from the 2026 parent directory:
+After checking the answer, pipe it to the shared utility:
 
 ```sh
 ./day01/dist/bin/aoc2026-dayNN dayNN/input <part> | ./util/dist/bin/aoc2026-util submit <day> <part>
 ```
 
-The utility reads the answer from standard input and submits it for the specified day and part using the session cookie in `session.txt`. A submission is sent to Advent of Code, so verify the answer before running the command.
+The utility reads standard input and submits its final line as the answer for the specified day and part, using the session cookie in `./session.txt`.
 
 ## Development
 
 ## Start a new day
 
-Install JDK 25 (and VS Code **Extension Pack for Java**). From this 2026 parent directory, create a directory and initialize a Java application. The existing `util/gradlew` wrapper can run Gradle's initializer and ensures the generated project gets its own wrapper:
+Install JDK 25 (and VS Code *Extension Pack for Java*). From this 2026 parent directory, create a directory and initialize a Java application. The existing `util/gradlew` wrapper can run Gradle's initializer and ensures the generated project gets its own wrapper:
 
 ```sh
 mkdir dayNN
@@ -41,9 +41,9 @@ mkdir dayNN
 
 ### Work in VS Code
 
-- Open the day directory (the one containing `settings.gradle.kts`).
+- Open the `dayNN/` directory.
 - Run the program with `./dayNN/gradlew -p dayNN :app:run`.
-- Run tests from the 2026 parent directory with `./dayNN/gradlew -p dayNN :app:test`.
+- Run tests with `./dayNN/gradlew -p dayNN :app:test`.
 
 On Windows, use `.\dayNN\gradlew.bat -p dayNN :app:run` and `.\dayNN\gradlew.bat -p dayNN :app:test`.
 

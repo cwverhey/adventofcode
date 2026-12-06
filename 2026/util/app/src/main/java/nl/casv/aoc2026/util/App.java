@@ -84,7 +84,9 @@ public class App {
         int part = Integer.parseInt(options.arguments().get(1));
         String session = readSession(options.sessionFile());
 
-        String answer = new String(input.readAllBytes(), StandardCharsets.UTF_8).strip();
+        String submittedText = new String(input.readAllBytes(), StandardCharsets.UTF_8).strip();
+        String answer = submittedText.lines().reduce((previous, current) -> current).orElse("").strip();
+        System.out.println("Submitting answer for day " + day + ", part " + part + ": " + answer + "...");
         if (answer.isEmpty()) throw new IllegalArgumentException("No answer provided on standard input.");
 
         String formBody = "level=" + part + "&answer=" + URLEncoder.encode(answer, StandardCharsets.UTF_8);
